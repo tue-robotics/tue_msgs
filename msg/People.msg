@@ -1,2 +1,2 @@
-Header header
-tue_msgs/Person[] people
+std_msgs/Header header
+Person[] people
