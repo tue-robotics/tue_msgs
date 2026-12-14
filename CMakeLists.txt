@@ -1,43 +1,45 @@
-cmake_minimum_required(VERSION 3.5)
-project(tue_msgs)
+cmake_minimum_required(VERSION 3.8)
+project(tue_interfaces)
 
-find_package(catkin REQUIRED COMPONENTS
-  message_generation
-  std_msgs
-  actionlib_msgs
-  geometry_msgs
-)
+find_package(ament_cmake REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
 
-add_message_files(
-  DIRECTORY msg
-  FILES
-    GripperCommand.msg
-    GripperMeasurement.msg
-    People.msg
-    Person.msg
-    RGBLightCommand.msg
-)
-
-add_action_files(
-  DIRECTORY action
-  FILES
-    LocateDoorHandle.action
-)
-
-generate_messages(
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/GripperCommand.msg"
+  "msg/GripperMeasurement.msg"
+  "msg/People.msg"
+  "msg/Person.msg"
+  "msg/RGBLightCommand.msg"
+  "action/LocateDoorHandle.action"
   DEPENDENCIES
-  std_msgs
-  geometry_msgs
-  actionlib_msgs
+    geometry_msgs
+    std_msgs
+  ADD_LINTER_TESTS
 )
 
-catkin_package(
-  # INCLUDE_DIRS include
-  # LIBRARIES bla
-  CATKIN_DEPENDS
-    message_runtime geometry_msgs std_msgs
-)
+ament_export_dependencies(rosidl_default_runtime)
 
-include_directories(
-  # ${catkin_INCLUDE_DIRS}
-)
+if(BUILD_TESTING)
+  find_package(ament_cmake_lint_cmake REQUIRED)
+  find_package(ament_cmake_xmllint REQUIRED)
+  ament_lint_cmake(MAX_LINE_LENGTH 120 "--filter=
+    +convention/filename,
+    +linelength,
+    +package/consistency,
+    +package/stdargs,
+    +readability/logic,
+    +readability/mixedcase,
+    +readability/wonkycase,
+    +syntax,+whitespace/eol,
+    +whitespace/extra,
+    +whitespace/indent,
+    +whitespace/mismatch,
+    +whitespace/newline,
+    +whitespace/tabs"
+  )
+  ament_xmllint(MAX_LINE_LENGTH 120)
+endif()
+
+ament_package()
